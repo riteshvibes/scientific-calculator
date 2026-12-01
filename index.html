@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101218" />
+    <meta
+      name="description"
+      content="A clean, keyboard-friendly scientific calculator."
+    />
+    <title>Orbit — Scientific Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="calculator" aria-label="Scientific calculator">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Orbit calculator home">
+          <span class="brand-mark" aria-hidden="true">◎</span>
+          <span>orbit<span class="brand-dot">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="live-indicator" aria-hidden="true"></span>
+          <span class="topbar-label">SCIENTIFIC</span>
+        </div>
+      </header>
+
+      <section class="display" aria-label="Calculator display">
+        <div class="display-meta">
+          <span id="mode-label">DEG</span>
+          <span class="memory-indicator" id="memory-indicator" hidden>M</span>
+          <span class="display-spacer"></span>
+          <button class="icon-button" id="copy-button" type="button" aria-label="Copy result" title="Copy result">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>
+          </button>
+        </div>
+        <div class="expression-wrap">
+          <div class="expression" id="expression" aria-label="Expression" aria-live="polite"></div>
+          <div class="result" id="result" aria-label="Result" aria-live="polite">0</div>
+        </div>
+        <div class="display-footer">
+          <span id="status-message">Ready when you are</span>
+          <span class="history-hint">ENTER <span aria-hidden="true">↵</span></span>
+        </div>
+      </section>
+
+      <section class="keypad" aria-label="Calculator keys">
+        <div class="key-row utility-row">
+          <button class="key function-key" data-value="sin(" type="button"><span class="key-main">sin</span><span class="key-alt">sin⁻¹</span></button>
+          <button class="key function-key" data-value="cos(" type="button"><span class="key-main">cos</span><span class="key-alt">cos⁻¹</span></button>
+          <button class="key function-key" data-value="tan(" type="button"><span class="key-main">tan</span><span class="key-alt">tan⁻¹</span></button>
+          <button class="key function-key" data-value="log(" type="button"><span class="key-main">log</span><span class="key-alt">10ˣ</span></button>
+          <button class="key function-key" data-value="ln(" type="button"><span class="key-main">ln</span><span class="key-alt">eˣ</span></button>
+        </div>
+        <div class="key-row">
+          <button class="key function-key" data-value="√(" type="button"><span class="key-main">√</span><span class="key-alt">∛</span></button>
+          <button class="key function-key" data-value="(" type="button">(</button>
+          <button class="key function-key" data-value=")" type="button">)</button>
+          <button class="key function-key" data-value="!" type="button">x!</button>
+          <button class="key function-key" data-value="^" type="button">xʸ</button>
+        </div>
+        <div class="key-row">
+          <button class="key function-key" data-value="π" type="button">π</button>
+          <button class="key function-key" data-value="e" type="button">e</button>
+          <button class="key function-key" data-action="sign" type="button">+/−</button>
+          <button class="key function-key" data-value="%" type="button">%</button>
+          <button class="key function-key" data-action="backspace" type="button" aria-label="Backspace" title="Backspace">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5H9l-6 7 6 7h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"></path><path d="m12 9 6 6m0-6-6 6"></path></svg>
+          </button>
+        </div>
+        <div class="key-row">
+          <button class="key clear-key" data-action="clear" type="button">AC</button>
+          <button class="key operator-key" data-value="÷" type="button">÷</button>
+          <button class="key operator-key" data-value="×" type="button">×</button>
+          <button class="key operator-key" data-value="−" type="button">−</button>
+          <button class="key operator-key" data-value="+" type="button">+</button>
+        </div>
+        <div class="key-row number-row">
+          <button class="key number-key" data-value="7" type="button">7</button>
+          <button class="key number-key" data-value="8" type="button">8</button>
+          <button class="key number-key" data-value="9" type="button">9</button>
+          <button class="key memory-key" data-action="memory-clear" type="button">MC</button>
+          <button class="key memory-key" data-action="memory-recall" type="button">MR</button>
+        </div>
+        <div class="key-row number-row">
+          <button class="key number-key" data-value="4" type="button">4</button>
+          <button class="key number-key" data-value="5" type="button">5</button>
+          <button class="key number-key" data-value="6" type="button">6</button>
+          <button class="key memory-key" data-action="memory-add" type="button">M+</button>
+          <button class="key memory-key" data-action="memory-subtract" type="button">M−</button>
+        </div>
+        <div class="key-row number-row last-row">
+          <button class="key number-key" data-value="1" type="button">1</button>
+          <button class="key number-key" data-value="2" type="button">2</button>
+          <button class="key number-key" data-value="3" type="button">3</button>
+          <button class="key number-key zero-key" data-value="0" type="button">0</button>
+          <button class="key number-key" data-value="." type="button">.</button>
+          <button class="key equals-key" data-action="equals" type="button" aria-label="Calculate">=</button>
+        </div>
+      </section>
+
+      <footer class="calculator-footer">
+        <span>Built for curious minds</span>
+        <button class="angle-toggle" id="angle-toggle" type="button" aria-label="Switch angle mode">
+          <span class="toggle-label">ANGLE</span>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-value" id="angle-value">DEG</span>
+        </button>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
