@@ -4,7 +4,7 @@ A clean, responsive scientific calculator with a dark interface. It runs entirel
 
 ## Features
 
-- Basic arithmetic and live result preview
+- Basic arithmetic and live result preview for easy calulations
 - Trigonometric, logarithmic, exponential, power, root, and factorial operations
 - Degrees and radians modes
 - Memory controls: **MC**, **MR**, **M+**, and **M−**
